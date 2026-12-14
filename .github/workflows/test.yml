@@ -1,0 +1,17 @@
+name: Static SEO checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: node test.js
+      - name: Create synthetic page
+        run: |
+          mkdir -p fixture
+          echo '<title>Example</title><meta name="description" content="Example"><meta property="og:title" content="Example"><link rel="canonical" href="https://example.org/"><h1>Example</h1>' > fixture/index.html
+      - uses: ./
+        with:
+          path: fixture
